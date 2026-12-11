@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Track your income and expenses in Indian Rupees." />
+  <title>Income & Expense Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <h1>Income &amp; Expense Tracker</h1>
+        <p class="tagline">Record what comes in, see where it goes.</p>
+      </div>
+      <button id="theme-toggle" class="btn btn-ghost" type="button" aria-label="Switch to dark mode">
+        <span id="theme-icon" aria-hidden="true">🌙</span>
+        <span id="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ===== SUMMARY CARDS ===== -->
+    <section class="summary" aria-label="Financial summary">
+      <article class="card summary-card income">
+        <h2>Total Income</h2>
+        <p class="amount" id="total-income">₹0.00</p>
+      </article>
+      <article class="card summary-card expense">
+        <h2>Total Expenses</h2>
+        <p class="amount" id="total-expense">₹0.00</p>
+      </article>
+      <article class="card summary-card balance">
+        <h2>Current Balance</h2>
+        <p class="amount" id="balance">₹0.00</p>
+      </article>
+    </section>
+
+    <div class="layout">
+
+      <!-- ===== LEFT COLUMN: FORM + CATEGORY SUMMARY ===== -->
+      <div class="column">
+        <section class="card" aria-labelledby="form-title">
+          <h2 id="form-title">Add transaction</h2>
+
+          <form id="transaction-form" novalidate>
+            <div class="field">
+              <label for="description">Description</label>
+              <input type="text" id="description" name="description" placeholder="e.g. Monthly stipend" maxlength="60" />
+              <p class="error" id="description-error" role="alert"></p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="amount">Amount (₹)</label>
+                <input type="number" id="amount" name="amount" placeholder="0.00" step="0.01" min="0" inputmode="decimal" />
+                <p class="error" id="amount-error" role="alert"></p>
+              </div>
+
+              <div class="field">
+                <label for="type">Type</label>
+                <select id="type" name="type">
+                  <option value="income">Income</option>
+                  <option value="expense" selected>Expense</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="category">Category</label>
+                <select id="category" name="category"></select>
+                <p class="error" id="category-error" role="alert"></p>
+              </div>
+
+              <div class="field">
+                <label for="date">Date</label>
+                <input type="date" id="date" name="date" />
+                <p class="error" id="date-error" role="alert"></p>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Add transaction</button>
+            <p class="success" id="form-success" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+        <section class="card" aria-labelledby="category-title">
+          <h2 id="category-title">Spending by category</h2>
+          <div id="category-summary" class="category-list"></div>
+        </section>
+      </div>
+      <section class="card history" aria-labelledby="history-title">
+        <div class="history-head">
+          <h2 id="history-title">Transaction history</h2>
+          <button id="export-csv" class="btn btn-ghost" type="button">Export CSV</button>
+        </div>
+        <div class="filters">
+          <div class="field">
+            <label for="search">Search</label>
+            <input type="search" id="search" placeholder="Search description…" />
+          </div>
+          <div class="field">
+            <label for="filter-type">Type</label>
+            <select id="filter-type">
+              <option value="all">All</option>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-category">Category</label>
+            <select id="filter-category"></select>
+          </div>
+        </div>
+        <ul id="transaction-list" class="transaction-list"></ul>
+        <p id="empty-state" class="empty-state" hidden></p>
+      </section>
+
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>Built with HTML5, CSS3 and vanilla JavaScript. Your data stays in this browser (localStorage) and is never sent anywhere.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
